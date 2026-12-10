@@ -26,10 +26,10 @@ let pass = 0, fail = 0;
 function ok(c, n){ if (c) pass++; else { fail++; console.log("FAIL:", n); } }
 
 /* ---- Versión y caché ---- */
-ok(/var APP_VERSION = "1\.9\.0"/.test(html), "P1 APP_VERSION 1.9.0 en el build ensamblado (pin actualizado 2026-11-18 en el barrido de CI)");
-ok(sw.includes('CACHE = "mitrabajo-v39"'), "P2 el SW sube a mitrabajo-v39 (sin esto, el arreglo no aterriza; pin actualizado 2026-11-18)");
-ok(datos.versionApp === "1.6.0" && /apk-v1\.6\.0\/Mi-Trabajo-v1\.6\.0\.apk$/.test(datos.apkUrl),
-   "P3 datos.json: versionApp 1.6.0 y apkUrl de la v1.6.0 (pin actualizado 2026-11-18)");
+ok(/var APP_VERSION = "1\.10\.1"/.test(html), "P1 APP_VERSION 1.10.1 en el build ensamblado (pin actualizado 2026-12-10 en el barrido de CI)");
+ok(sw.includes('CACHE = "mitrabajo-v41"'), "P2 el SW sube a mitrabajo-v41 (sin esto, el arreglo no aterriza; pin actualizado 2026-12-10)");
+ok(datos.versionApp === "1.7.0" && /apk-v1\.7\.0\/Mi-Trabajo-v1\.7\.0\.apk$/.test(datos.apkUrl),
+   "P3 datos.json: versionApp 1.7.0 y apkUrl de la v1.7.0 (pin actualizado 2026-12-10)");
 
 /* ---- Chat duro v1.4.7 ---- */
 ok(!html.includes("Nota de voz · en cola"), "C1 el chip sordo «Nota de voz · en cola» ya NO existe: la nota en cola se pinta con su reproductor");

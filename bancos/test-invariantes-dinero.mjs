@@ -145,7 +145,20 @@ function ponerTarifaMN(t) {
 }
 
 /* ---------- Mi Trabajo: fórmulas reales en sandbox ---------- */
-const codigoB = ["comisionSaldo", "comisionTransf"].map(n => extraer(srcBusc, n)).join("\n");
+/* comisionSaldo/comisionTransf delegan en DINERO_NUCLEO (objeto, no
+   función): extraer también el núcleo real pa' que el sandbox lo tenga */
+function extraerObjeto(src, nombre) {
+  const i = src.indexOf("var " + nombre + " = {");
+  if (i < 0) throw new Error("no se encontró var " + nombre);
+  let j = src.indexOf("{", i), prof = 0, k = j;
+  for (; k < src.length; k++) {
+    if (src[k] === "{") prof++;
+    else if (src[k] === "}") { prof--; if (prof === 0) break; }
+  }
+  return src.slice(i, k + 1) + ";";
+}
+const codigoB = extraerObjeto(srcBusc, "DINERO_NUCLEO") + "\n" +
+  ["comisionSaldo", "comisionTransf"].map(n => extraer(srcBusc, n)).join("\n");
 const TB = { ingresoRef360: 0, libroRef: 0, salidaRef: 0, pctSaldo: 25, pctTransf: 20, pisoTransf: 25,
   bonoSaldoMeta: 150, bonoSaldoMonto: 300, bonoTransfMeta: 10, bonoTransfMonto: 300 };
 const BUSC = sandbox(codigoB, { T: TB });
