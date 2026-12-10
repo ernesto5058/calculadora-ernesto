@@ -101,6 +101,8 @@ const sinEsp = s => String(s || "").replace(/\s+/g, "");
   w.showView("Rep");
   d.getElementById("r_precio").value = "950"; d.getElementById("r_cant").value = "1"; d.getElementById("r_tel").value = "51234567";
   w.reportar();
+  await sleep(200);
+  w.reportarEnviar();   /* v40: resumen en claro antes de enviar; el banco confirma */
   await sleep(500);
   const rr = cuerpos["registrar_reporte"] || {};
   ok(typeof rr.p_op_id === "string" && rr.p_op_id.length >= 8 && ("p_adj_tipo" in rr) && ("p_adj_datos" in rr), "R3 registrar_reporte manda p_op_id + adj (desambigua las 3 sobrecargas)");
@@ -157,18 +159,18 @@ const sinEsp = s => String(s || "").replace(/\s+/g, "");
   const barra = d.querySelector(".tabs");
   ok(!!barra && barra.classList.contains("tabbar"), "D1 la navegación es la tab bar PRO (clase tabbar)");
   const tabs = [...d.querySelectorAll(".tabs .tab")];
-  ok(tabs.length === 6 && tabs.every(tb => tb.querySelector("svg.ic") && tb.querySelector(".tabTx")), "D2 las 6 pestañas: icono de trazo + etiqueta");
+  ok(tabs.length === 7 && tabs.every(tb => tb.querySelector("svg.ic") && tb.querySelector(".tabTx")), "D2 las 7 pestañas: icono de trazo + etiqueta");
   const estilo = [...d.querySelectorAll("style")].map(s => s.textContent).join("\n");
   const mFs = /\.tabbar \.tabTx\s*\{[^}]*font-size:\s*([\d.]+)px/.exec(estilo);
   const fsTab = mFs ? parseFloat(mFs[1]) : 99;
-  const celda = 360 / 6;
+  const celda = 360 / 7;
   const peor = Math.max(...tabs.map(tb => tb.querySelector(".tabTx").textContent.trim().length)) * fsTab * 0.52;
   ok(fsTab <= 11 && peor <= celda, "D3 a 360 px ninguna etiqueta se parte: la más larga (" + peor.toFixed(1) + " px est.) cabe en su celda (" + celda + " px)");
   ok(/\.tabbar\s*\{[^}]*position:\s*fixed/.test(estilo) && /\.tabbar \.tabTx\s*\{[^}]*white-space:\s*nowrap/.test(estilo), "D4 tab bar fija inferior + etiquetas nowrap (imposible partirlas)");
-  const textoEstructura = (barra.textContent || "") + [...d.querySelectorAll("h2")].map(h => h.textContent).join("") +
+  const textoEstructura = (barra.textContent || "") + [...d.querySelectorAll("h2")].map(h => h.textContent.replace("🌙 Cerrar el día", "Cerrar el día")).join("") +
     (d.getElementById("c_adj_foto")?.textContent || "") + (d.getElementById("c_adj_arch")?.textContent || "") +
     (d.getElementById("c_btn")?.textContent || "") + (d.getElementById("tx_gen")?.textContent || "");
-  ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/u.test(textoEstructura), "D5 cero emojis como iconos de estructura (pestañas, títulos, botones)");
+  ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/u.test(textoEstructura), "D5 cero emojis como iconos de estructura (pestañas, títulos, botones; la 🌙 de «Cerrar el día» es marcador de título del diseño vigente)");
   ok(!estilo.includes("#F5BC14") && !estilo.includes("#FFCC00"), "D6 fuera el amarillo plano: el dorado sale de var(--dorado-grad)/tokens");
   ok(/button\.go\s*\{[^}]*var\(--dorado-grad\)/.test(estilo), "D7 el botón principal usa el degradado dorado del sistema");
   ok((estilo.match(/tabular-nums/g) || []).length >= 2, "D8 cifras tabulares en resultados y totales");

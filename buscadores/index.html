@@ -463,7 +463,7 @@
   .planBtns { display: flex; gap: 8px; margin-top: 10px; }
   .planBtns .miniBtn { flex: 1; min-height: 44px; }
   #pinGate { z-index: 90; }
-</style><script>window.SENTRY_CASA={app:"mitrabajo",version:"1.10.0",dsn:"https://c55f15054776babcf29ee7023c77f250@o4512419765354496.ingest.us.sentry.io/4512419773087744"};</script>
+</style><script>window.SENTRY_CASA={app:"mitrabajo",version:"1.10.1",dsn:"https://c55f15054776babcf29ee7023c77f250@o4512419765354496.ingest.us.sentry.io/4512419773087744"};</script>
 <script defer crossorigin="anonymous" integrity="sha384-48iagrZwMa6wkDoJKNyCk4jgMHcOcsBK/DzZAJInl1ZhtunellJDCRNZuomfHefF" src="https://browser.sentry-cdn.com/8.38.0/bundle.min.js"></script>
 </head>
 <body>
@@ -527,7 +527,7 @@
 
   <div class="tabs tabbar">
     <div class="tab on" id="tabAhora"><svg class="ic" aria-hidden="true"><use href="#i-brief"/></svg><span class="tabTx">Ahora</span></div>
-    <div class="tab" id="tabCalc"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg><span class="tabTx">Calculadora</span></div>
+    <div class="tab" id="tabCalc"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg><span class="tabTx">Calcular</span></div>
     <div class="tab" id="tabRep"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg><span class="tabTx">Reportar</span></div>
     <div class="tab" id="tabPanel"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span class="tabTx">Mi panel</span></div>
     <div class="tab" id="tabAyuda"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span class="tabTx">Chat</span><span id="chatBadge" class="cbadge hide">0</span></div>
@@ -1191,7 +1191,7 @@
   } catch (e) { /* silencio total: la app manda */ }
 })();
 
-var APP_VERSION = "1.10.0";
+var APP_VERSION = "1.10.1";
 /* Tarifa de respaldo (E-7, Tanda Nº6): SOLO se usa si nunca llegó ni
    datos.json ni la tarifa viva, y mientras manda ella la app lo dice
    a la vista («RESPALDO» + su origen en tarifaText/pintaFrescura).
@@ -2972,11 +2972,13 @@ function leerArchivoMT(file, esFoto){
 
 /* ===== PANEL v1.4.0: «Mi semana» + línea de pagado + historial ===== */
 function fechaTratoMs(f){
-  var t = Date.parse(f);
-  if (!isNaN(t)) return t;
-  var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(String(f || ""));
+  var s = String(f || "");
+  var iso = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s);
+  if (iso) return new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3])).getTime();
+  var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s);
   if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).getTime();
-  return NaN;
+  var t = Date.parse(s);
+  return isNaN(t) ? NaN : t;
 }
 function renderPanel(){
   var warn = $("p_warn"), body = $("p_body");
