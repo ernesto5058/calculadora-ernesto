@@ -53,8 +53,8 @@ ok(!!bar && conLock.transform === "none",
 ok(!!bar && sinLock.transform === "none" && sinLock.width === "auto" && sinLock.maxWidth === "none",
    "B5 SIN body.locked (dentro): transform «none» y el ancho lo mandan left:0/right:0 (width auto, max-width none)");
 const tabs = bar ? [...bar.querySelectorAll(".tab")] : [];
-ok(tabs.length === 6 && tabs.every(t => t.id),
-   "B6 la barra tiene sus 6 pestañas con id (Calc, Reportar, Mi panel, Ayuda, Textos, Mi perfil)");
+ok(tabs.length === 7 && tabs.every(t => t.id),
+   "B6 la barra tiene sus 7 pestañas con id (Ahora, Calc, Reportar, Mi panel, Ayuda, Textos, Mi perfil)");
 
 console.log("\nBANCO BARRA INFERIOR: " + pass + " PASS · " + fail + " FAIL");
 if (fails.length) console.log("Fallos:", fails.join(" · "));

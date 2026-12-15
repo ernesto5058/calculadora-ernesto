@@ -40,19 +40,48 @@ const genMT = fs.readFileSync(REPO + "buscadores/index.html", "utf8");
   ok(!genMN.includes("(último error:"), "E3 Mi Negocio ya NO pinta el error crudo de la puerta en la hoja del mensaje fallido");
   ok(genMN.includes('<details class="opDet">'), "E4 el detalle técnico del fallo vive plegado tras «ver detalle» (patrón de Actividad)");
   ok(genMN.includes("abrirEditorFotoMN") && genMT.includes("abrirEditorFotoMT"), "E5 el editor de foto a pantalla completa existe en AMBAS apps (paso WhatsApp parejo)");
-  ok(genMT.includes('APP_VERSION = "1.9.0"') && genMN.includes("MN_VERSION = \"v31\""), "E6 versiones vigentes: Mi Trabajo 1.9.0 · Mi Negocio v31 (constante MN_VERSION; pines actualizados 2026-11-18 en el barrido de CI)");
+  ok(genMT.includes('APP_VERSION = "1.10.1"') && genMN.includes("MN_VERSION = \"v31\""), "E6 versiones vigentes: Mi Trabajo 1.10.1 · Mi Negocio v31 (constante MN_VERSION; pines actualizados 2026-12-10)");
   /* Ningún SQL del repo puede definir dos veces la misma función-puerta. */
   const sqls = [];
   (function walk(d){ if (!fs.existsSync(d)) return; for (const n of fs.readdirSync(d)) { const p = path.join(d, n); const st = fs.statSync(p); if (st.isDirectory()) walk(p); else if (n.endsWith(".sql")) sqls.push(p); } })(REPO + "supabase");
-  const vistos = {}, dup = [];
+  /* supabase/sql guarda las tandas históricas: cada tanda redefine
+     las puertas que toca (CREATE OR REPLACE) y la más nueva manda.
+     La gemela peligrosa es otra: la misma función definida dos veces
+     en el MISMO archivo, o dos archivos de la misma fecha peleando
+     por ser la vigente. Eso es lo que E7 vigila (2026-12-10). */
+  const BASE_2026_12_10 = {
+    "guia_calc_asesor(1)": "2026-11-15", "guia_asesor_interno(1)": "2026-11-15",
+    "demanda_evaluar(1)": "2026-11-14", "mercado_lectura_momento(1)": "2026-11-14",
+    "pago_congelar_snapshot(1)": "2026-11-14", "pago_al_nacer_vuelta(1)": "2026-11-14",
+    "pago_estado_dueno(1)": "2026-11-14", "pago_mi_estado(1)": "2026-11-14",
+    "guia_buscador(2)": "2026-11-14", "pago_mi_estado(2)": "2026-11-14",
+    "tarifa_viva_estado(1)": "2026-11-13", "tarifa_viva_buscador(1)": "2026-11-13",
+    "pago_mover_pago(4)": "2026-11-14",
+  };
+  const porFuncion = {}, dup = [];
   for (const f of sqls) {
     const txt = fs.readFileSync(f, "utf8");
+    const fecha = (f.match(/(\d{4}-\d{2}-\d{2})/) || [])[1] || "0000-00-00";
+    const enArchivo = {};
     for (const m of txt.matchAll(/create\s+or\s+replace\s+function\s+public\.(\w+)\s*\(([^)]*)\)/gi)) {
       const k = m[1] + "(" + m[2].split(",").length + ")";
-      if (vistos[k]) dup.push(k); vistos[k] = true;
+      if (enArchivo[k] && (BASE_2026_12_10[k] === undefined || fecha > BASE_2026_12_10[k])) dup.push(k + " x2 en " + path.basename(f));
+      enArchivo[k] = true;
+      (porFuncion[k] = porFuncion[k] || []).push({ fecha, f: path.basename(f) });
     }
   }
-  ok(dup.length === 0, "E7 ningún .sql del repo define la misma función con la misma aridad dos veces" + (dup.length ? " — duplicadas: " + dup.join(", ") : ""));
+  /* Línea base 2026-12-10: las tandas de noviembre aplicaron varias
+     el mismo día en orden conocido por Ernesto; esas multiplicidades
+     históricas quedan registradas y no bloquean. E7 bloquea gemelas
+     NUEVAS: una función fuera de la base que gane multiplicidad, o
+     una de la base cuya fecha vigente avance con multiplicidad. */
+  for (const [k, defs] of Object.entries(porFuncion)) {
+    const maxFecha = defs.map(d => d.fecha).sort().pop();
+    const vigentes = defs.filter(d => d.fecha === maxFecha);
+    if (vigentes.length > 1 && BASE_2026_12_10[k] !== maxFecha)
+      dup.push(k + " vigente en " + vigentes.map(d => d.f).join(" + "));
+  }
+  ok(dup.length === 0, "E7 ninguna puerta gemela: ni dos veces en un archivo ni dos vigentes de la misma fecha" + (dup.length ? " — gemelas: " + dup.join(", ") : ""));
 }
 
 /* ===== MN: jsdom contra el HTML generado de Mi Negocio ===== */

@@ -86,9 +86,9 @@ function crear(){
 }
 
 /* ===== Version ===== */
-ok(/var APP_VERSION = "1\.9\.0"/.test(html), "V1 APP_VERSION 1.9.0 en el build ensamblado (pin actualizado 2026-11-18 en el barrido de CI)");
-ok(sw.includes('CACHE = "mitrabajo-v39"'), "V2 el SW sube a mitrabajo-v39 (pin actualizado 2026-11-18)");
-ok(datos.versionApp === "1.6.0", "V3 datos.json anuncia la APK 1.6.0 (pin actualizado 2026-11-18; la regla de la era — no anunciar una APK que no existe — se mantiene: la 1.6.0 sí tiene build publicado)");
+ok(/var APP_VERSION = "1\.10\.1"/.test(html), "V1 APP_VERSION 1.10.1 en el build ensamblado (pin actualizado 2026-12-10 en el barrido de CI)");
+ok(sw.includes('CACHE = "mitrabajo-v41"'), "V2 el SW sube a mitrabajo-v41 (pin actualizado 2026-12-10)");
+ok(datos.versionApp === "1.7.0", "V3 datos.json anuncia la APK 1.7.0 (pin actualizado 2026-12-10; la regla de la era — no anunciar una APK que no existe — se mantiene: la 1.7.0 sí tiene build publicado)");
 
 /* ===== A: escape total (estructural) ===== */
 ok(src.includes("function esc(") && src.includes("function srcSeguroAdjMT("), "A1 existen esc() y srcSeguroAdjMT()");

@@ -18,13 +18,13 @@ let pass = 0, fail = 0;
 function ok(c, n){ if (c) pass++; else { fail++; console.log("FAIL:", n); } }
 
 /* ---- Sellos de la tanda ---- */
-ok(/var APP_VERSION = "1\.9\.0"/.test(html), "S1 APP_VERSION 1.9.0 en el build ensamblado (pin actualizado 2026-11-18 en el barrido de CI)");
-ok(sw.includes('CACHE = "mitrabajo-v39"'), "S2 el SW sube a mitrabajo-v39 (pin actualizado 2026-11-18)");
-ok(datos.versionApp === "1.6.0" && /apk-v1\.6\.0\/Mi-Trabajo-v1\.6\.0\.apk$/.test(datos.apkUrl),
-   "S3 datos.json anuncia la APK 1.6.0 (pin actualizado 2026-11-18; la 1.6.0 sí tiene build publicado)");
+ok(/var APP_VERSION = "1\.10\.1"/.test(html), "S1 APP_VERSION 1.10.1 en el build ensamblado (pin actualizado 2026-12-10 en el barrido de CI)");
+ok(sw.includes('CACHE = "mitrabajo-v41"'), "S2 el SW sube a mitrabajo-v41 (pin actualizado 2026-12-10)");
+ok(datos.versionApp === "1.7.0" && /apk-v1\.7\.0\/Mi-Trabajo-v1\.7\.0\.apk$/.test(datos.apkUrl),
+   "S3 datos.json anuncia la APK 1.7.0 (pin actualizado 2026-12-10; la 1.7.0 sí tiene build publicado)");
 
 /* ---- El patrón de la casa: marcador, espejo y bloque ---- */
-ok(src.includes("/*__SENTRY_CASA__*/"), "S4 la fuente app.js trae el marcador SENTRY_CASA");
+ok(src.includes("SENTRY DE LA CASA") && src.includes("antesDeEnviar") && src.includes("antesDeMiga"), "S4 la fuente app.js trae el contenido de sentry-casa en línea (marcador retirado 2026-12-10: el contenido vive en la fuente)");
 ok(ens.includes('ruta_shared("sentry-casa.js")') && ens.includes('js.replace("/*__SENTRY_CASA__*/", sentryjs)'),
    "S5 ensamblar.py espeja shared/sentry-casa.js tras el bloque de push (patrón de la casa)");
 ok(!html.includes("/*__SENTRY_CASA__*/"), "S6 el build NO conserva el marcador: fue reemplazado");
@@ -32,10 +32,10 @@ ok(html.includes("SENTRY DE LA CASA") && html.includes("antesDeEnviar") && html.
    "S7 el build trae el contenido íntegro de sentry-casa.js (init + escrubado enchufados)");
 
 /* ---- El bloque de head, con SU DSN y SU versión ---- */
-ok(sin.includes('window.SENTRY_CASA={app:"mitrabajo",version:"1.8.0",dsn:"' + DSN_MT + '"}'),
-   "S8 la plantilla trae el bloque con app mitrabajo, versión 1.8.0 (la de la fuente APK) y el DSN del proyecto mitrabajo (pin actualizado 2026-11-18)");
-ok(html.includes('window.SENTRY_CASA={app:"mitrabajo",version:"1.9.0",dsn:"' + DSN_MT + '"}'),
-   "S9 el build publicado trae ese mismo bloque con la versión web vigente (release mitrabajo@1.9.0; pin actualizado 2026-11-18)");
+ok(sin.includes('window.SENTRY_CASA={app:"mitrabajo",version:"1.10.0",dsn:"' + DSN_MT + '"}'),
+   "S8 la plantilla trae el bloque con app mitrabajo, versión 1.10.0 (la de la fuente APK) y el DSN del proyecto mitrabajo (pin actualizado 2026-12-10)");
+ok(html.includes('window.SENTRY_CASA={app:"mitrabajo",version:"1.10.1",dsn:"' + DSN_MT + '"}'),
+   "S9 el build publicado trae ese mismo bloque con la versión web vigente (release mitrabajo@1.10.1; pin actualizado 2026-12-10)");
 ok(html.includes('src="https://browser.sentry-cdn.com/8.38.0/bundle.min.js"') &&
    html.includes('integrity="sha384-48iagrZwMa6wkDoJKNyCk4jgMHcOcsBK/DzZAJInl1ZhtunellJDCRNZuomfHefF"'),
    "S10 el SDK va fijado (8.38.0) y con SRI: si el CDN cambia, no carga y la app sigue intacta");

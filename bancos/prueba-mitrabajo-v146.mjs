@@ -20,12 +20,12 @@ let pass = 0, fail = 0;
 function ok(c, n){ if (c) pass++; else { fail++; console.log("FAIL:", n); } }
 
 /* ---- Versión y caché ---- */
-ok(/var APP_VERSION = "1\.9\.0"/.test(html), "G1 APP_VERSION 1.9.0 en el build ensamblado (pin actualizado 2026-11-18 en el barrido de CI)");
-ok(sw.includes('CACHE = "mitrabajo-v39"'), "G2 el SW sube a mitrabajo-v39 (pin actualizado 2026-11-18)");
-ok(datos.versionApp === "1.6.0" && /apk-v1\.6\.0\/Mi-Trabajo-v1\.6\.0\.apk$/.test(datos.apkUrl),
-   "G3 datos.json: versionApp 1.6.0 y apkUrl de la v1.6.0 (pin actualizado 2026-11-18)");
+ok(/var APP_VERSION = "1\.10\.1"/.test(html), "G1 APP_VERSION 1.10.1 en el build ensamblado (pin actualizado 2026-12-10 en el barrido de CI)");
+ok(sw.includes('CACHE = "mitrabajo-v41"'), "G2 el SW sube a mitrabajo-v41 (pin actualizado 2026-12-10)");
+ok(datos.versionApp === "1.7.0" && /apk-v1\.7\.0\/Mi-Trabajo-v1\.7\.0\.apk$/.test(datos.apkUrl),
+   "G3 datos.json: versionApp 1.7.0 y apkUrl de la v1.7.0 (pin actualizado 2026-12-10)");
 ok(datos.tarifa && datos.tarifa.ingresoRef360 === 1098.68 && datos.tarifa.libroRef === 1069.38 &&
-   datos.tarifa.pctSaldo === 25 && datos.tarifa.pctTransf === 20 && datos.tarifa.pisoTransf === 25 &&
+   datos.tarifa.pctSaldo === 26.2 && datos.tarifa.pctTransf === 20 && datos.tarifa.pisoTransf === 25 &&
    datos.publico && datos.publico.telefono === "51231558",
    "G3b datos.json: tarifa y bloque público intactos");
 

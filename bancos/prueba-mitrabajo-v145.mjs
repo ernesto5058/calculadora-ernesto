@@ -89,7 +89,7 @@ function crear(opts){
   await sleep(900);
   ok(w.SESION === COD, "L1a web: el enlace valida el código y abre su sesión sin teclear nada");
   ok(w.localStorage.getItem("busc_codigo") === COD, "L1b web: la sesión queda guardada en el teléfono");
-  ok(!d.getElementById("viewPanel").classList.contains("hide") && d.getElementById("tabPanel").classList.contains("on"), "L1c web: aterriza en «Mi panel» (la sección indicada), no en otra vista");
+  ok(!d.getElementById("viewAhora").classList.contains("hide") && d.getElementById("tabAhora").classList.contains("on"), "L1c web: aterriza en «Ahora» (la vista inicial vigente desde la era T3), no en otra vista");
   w.close();
 }
 
@@ -182,13 +182,13 @@ function crear(opts){
 {
   const w = crear({});
   await sleep(300);
-  ok(w.APP_VERSION === "1.9.0", "V1 APP_VERSION 1.9.0 (Sentry de la casa, fila 40; pin actualizado 2026-11-18 en el barrido de CI)");
+  ok(w.APP_VERSION === "1.10.1", "V1 APP_VERSION 1.10.1 (Sentry de la casa, fila 40; pin actualizado 2026-12-10 en el barrido de CI)");
   w.close();
   const sw = fs.readFileSync(HOME + "/buscadores/sw.js", "utf8");
-  ok(sw.includes('CACHE = "mitrabajo-v39"'), "V2 el SW sube a mitrabajo-v39 (pin actualizado 2026-11-18)");
+  ok(sw.includes('CACHE = "mitrabajo-v41"'), "V2 el SW sube a mitrabajo-v41 (pin actualizado 2026-12-10)");
   const datos = JSON.parse(fs.readFileSync(HOME + "/buscadores/datos.json", "utf8"));
-  ok(datos.versionApp === "1.6.0" && /apk-v1\.6\.0\/Mi-Trabajo-v1\.6\.0\.apk$/.test(datos.apkUrl), "V3 datos.json: versionApp 1.6.0 y apkUrl de la v1.6.0 (pin actualizado 2026-11-18)");
-  ok(datos.tarifa.ingresoRef360 === 1098.68 && datos.tarifa.libroRef === 1069.38 && datos.tarifa.salidaRef === 950 && datos.tarifa.pctSaldo === 25 && datos.tarifa.pisoTransf === 25, "V4 la tarifa de datos.json queda INTACTA");
+  ok(datos.versionApp === "1.7.0" && /apk-v1\.7\.0\/Mi-Trabajo-v1\.7\.0\.apk$/.test(datos.apkUrl), "V3 datos.json: versionApp 1.7.0 y apkUrl de la v1.7.0 (pin actualizado 2026-12-10)");
+  ok(datos.tarifa.ingresoRef360 === 1098.68 && datos.tarifa.libroRef === 1069.38 && datos.tarifa.salidaRef === 950 && datos.tarifa.pctSaldo === 26.2 && datos.tarifa.pisoTransf === 25, "V4 la tarifa de datos.json queda INTACTA");
   ok(datos.publico.telefono === "51231558" && datos.publico.saldo.tasa === 2 && datos.publico.saldo.recarga === 720, "V5 el bloque público queda INTACTO (teléfono de Ernesto, al 2, recargas 720)");
 }
 

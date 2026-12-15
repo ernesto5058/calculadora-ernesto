@@ -230,8 +230,13 @@ function crearMT(){
 {
   const w = crearMT(); const d = w.document;
   await sleep(900);
+  /* el arranque asíncrono (validar_usuario) aterriza en «Ahora» al
+     resolver; navegar a Ayuda DESPUÉS de que asiente, si no la vista
+     vuelve a ocultarse y el foco no puede entrar (2026-12-10) */
+  for (let i = 0; i < 20 && !w.SESION; i++) await sleep(200);
   w.showView("Ayuda");
   await sleep(600);
+  if (d.getElementById("viewAyuda").classList.contains("hide")) { w.showView("Ayuda"); await sleep(300); }
   const tx = d.getElementById("c_txt");
   ok(!!tx, "MT-0 la vista Ayuda abre con su compositor #c_txt");
   const hilo = d.getElementById("c_hilo");
