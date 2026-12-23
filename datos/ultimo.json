@@ -1,23 +1,23 @@
 {
- "ts": "2026-12-23T00:24:07Z",
+ "ts": "2026-12-23T02:51:27Z",
  "ETECSA": {
-  "average": 223.4266,
-  "average_buy": 223.0514,
-  "average_sell": 223.6026,
-  "median_sell": 226.5469,
-  "count": 166,
+  "average": 223.7174,
+  "average_buy": 223.7226,
+  "average_sell": 223.715,
+  "median_sell": 226.6193,
+  "count": 171,
   "count_buy": 53,
-  "count_sell": 113,
+  "count_sell": 118,
   "window_hours": 24
  },
  "BANK_CUP": {
-  "average": 1123.9171,
-  "average_buy": 1119.8202,
-  "average_sell": 1125.0698,
-  "median_sell": 1123.5955,
-  "count": 633,
-  "count_buy": 139,
-  "count_sell": 494,
+  "average": 1124.8608,
+  "average_buy": 1121.0786,
+  "average_sell": 1125.9777,
+  "median_sell": 1125.0,
+  "count": 636,
+  "count_buy": 145,
+  "count_sell": 491,
   "window_hours": 24
  }
 }
